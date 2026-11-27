@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marwadi Canteen — Mobile preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #10151c;
+      color: #e8edf3;
+      font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .bar {
+      width: 375px;
+      max-width: 100%;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .bar select, .bar button {
+      min-height: 36px;
+      border: 1px solid #33404f;
+      border-radius: 8px;
+      background: #1a222c;
+      color: #e8edf3;
+      padding: 0 10px;
+      font: inherit;
+    }
+    .bar select { flex: 1; }
+    .bar button { cursor: pointer; }
+    .hint { color: #9aa7b4; margin: 8px 0 0; text-align: center; }
+    iframe {
+      width: 375px;
+      height: 812px;
+      max-width: 100%;
+      border: 0;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+    }
+    @media (max-width: 420px) {
+      body { padding: 0; }
+      .bar { width: 100%; margin: 0; padding: 8px; border-radius: 0; }
+      iframe { width: 100%; height: calc(100vh - 52px); border-radius: 0; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <select id="route">
+      <option value="/customer">Customer · Menu</option>
+      <option value="/customer/checkout">Customer · Cart</option>
+      <option value="/customer/history">Customer · Orders</option>
+      <option value="/customer/track?order_id=9">Customer · Track #9</option>
+      <option value="/customer/receipt?order_id=9">Customer · Receipt #9</option>
+      <option value="/customer/login">Customer · Login</option>
+      <option value="/owner">Owner · Dashboard</option>
+      <option value="/owner/orders">Owner · Orders</option>
+      <option value="/owner/kitchen">Owner · Kitchen</option>
+      <option value="/owner/menu">Owner · Menu</option>
+      <option value="/owner/inventory">Owner · Inventory</option>
+      <option value="/owner/payments">Owner · Payments</option>
+      <option value="/owner/reports">Owner · Reports</option>
+      <option value="/owner/login">Owner · Login</option>
+    </select>
+    <button id="reload" type="button">Reload</button>
+  </div>
+  <iframe id="frame" src="/customer" title="Mobile preview"></iframe>
+  <p class="hint">375px iframe — the app’s real mobile CSS applies inside it.</p>
+  <script>
+    const select = document.getElementById('route')
+    const frame = document.getElementById('frame')
+    select.addEventListener('change', () => { frame.src = select.value })
+    document.getElementById('reload').addEventListener('click', () => {
+      frame.src = frame.src
+    })
+  </script>
+</body>
+</html>

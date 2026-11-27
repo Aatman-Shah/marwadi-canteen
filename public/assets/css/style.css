@@ -1,0 +1,198 @@
+/* =========================================================
+   CAMPUS CANTEEN — shared design tokens & base
+   Theme: black & white, with a light-orange accent
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    /* Colors — black & white base, light-orange accent */
+    --ink: #161616;
+    --ink-soft: #5a5a5a;
+    --paper: #ffffff;
+    --paper-dim: #f2f2f2;
+    --card: #ffffff;
+    --steel: #e2e2e2;
+    --saffron: #ffa64d;
+    --saffron-dark: #e2841f;
+    --tomato: #d64545;
+    --leaf: #3f8f5f;
+    --leaf-soft: #eef3ee;
+    --sky: #2563eb;
+
+    /* Type */
+    --font-display: 'Poppins', 'Segoe UI', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'Space Mono', 'Courier New', monospace;
+
+    /* Radii — intentionally only two sizes */
+    --r-sm: 8px;
+    --r-lg: 18px;
+
+    --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- brand logo ---------- */
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); cursor: pointer; }
+img { max-width: 100%; display: block; }
+p { margin: 0 0 10px; }
+
+::selection { background: var(--saffron); color: var(--ink); }
+
+/* ---------- focus visibility (accessibility floor) ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--r-sm);
+    padding: 11px 20px;
+    font-weight: 600;
+    font-size: 14.5px;
+    font-family: var(--font-body);
+    transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--ink-soft); }
+.btn-accent { background: var(--saffron); color: var(--ink); }
+.btn-accent:hover { background: var(--saffron-dark); color: #fff; }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--steel); }
+.btn-outline:hover { border-color: var(--ink); }
+.btn-danger { background: var(--tomato); color: #fff; }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform:none; }
+
+/* ---------- form controls ---------- */
+input, select, textarea {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--steel);
+    border-radius: var(--r-sm);
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+}
+label { font-size: 13px; font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 6px; }
+.field { margin-bottom: 16px; }
+
+/* ---------- cards ---------- */
+.card {
+    background: var(--card);
+    border: 1px solid var(--steel);
+    border-radius: var(--r-lg);
+    padding: 20px;
+}
+
+/* ---------- badges / pills ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-veg { background: var(--leaf); }
+.dot-nonveg { background: var(--tomato); }
+
+/* ---------- token / mono numerals ---------- */
+.mono { font-family: var(--font-mono); letter-spacing: 0.5px; }
+
+/* ---------- toast notifications ---------- */
+#toastHost {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+}
+.toast {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 13px 16px;
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-float);
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    animation: toastIn .25s ease;
+    border-left: 4px solid var(--saffron);
+}
+.toast.success { border-left-color: var(--leaf); }
+.toast.error { border-left-color: var(--tomato); }
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- scrollbar polish (optional, harmless if unsupported) ---------- */
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 8px; }
+
+/* ---------- utility ---------- */
+.flex { display: flex; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.muted { color: var(--ink-soft); }
+.center-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+}
+.center-empty .emoji { font-size: 40px; display: block; margin-bottom: 10px; }
+
+/* dashed divider — ticket-stub motif */
+.tear {
+    border: none;
+    border-top: 2px dashed var(--steel);
+    margin: 16px 0;
+}
