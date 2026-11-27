@@ -250,7 +250,7 @@ td select { min-height: 40px; padding: 6px 10px; border-radius: 10px; font-size:
 .hero .btn { min-height: 54px; padding: 0 26px; }
 .hero-features { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: 720px; margin: 44px auto 0; }
 .hero-features .card { padding: 18px; }
-.hero-features .feature-icon { position: static; display: inline-grid; width: 44px; height: 44px; padding: 0; margin: 0 0 10px; }
+.hero-features .feature-icon { position: static; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0 0 10px; vertical-align: middle; }
 .hero-features .feature-title { font-weight: 700; font-size: 14px; }
 
 .status-track { display: grid; gap: 10px; }

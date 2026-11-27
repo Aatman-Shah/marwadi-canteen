@@ -6,8 +6,8 @@ import Logo from '../../components/Logo.jsx'
 export default function OwnerLogin() {
   const { owner, ownerSignIn } = useAuth()
   const navigate = useNavigate()
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('admin@6666')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -31,7 +31,7 @@ export default function OwnerLogin() {
 
   return (
     <div className="auth-wrap">
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card" onSubmit={submit} autoComplete="off">
         <div className="brand-hero">
           <Logo size={72} />
           <h1 style={{ fontSize: 22 }}>Marwadi Canteen</h1>
