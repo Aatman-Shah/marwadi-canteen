@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import Logo from './Logo.jsx'
 import Icon from './Icon.jsx'
 import BootSplash from './BootSplash.jsx'
+import LiquidSurface from './LiquidSurface.jsx'
 
 const links = [
   ['/owner', 'Dashboard', 'house', true],
@@ -50,10 +51,12 @@ export default function OwnerLayout() {
           ))}
         </nav>
 
-        <div className="owner-promo">
-          <p>Keep today’s menu fresh and stock levels accurate.</p>
-          <NavLink className="btn" to="/owner/menu">Manage menu</NavLink>
-        </div>
+        <LiquidSurface className="lg-promo" radius={20}>
+          <div className="owner-promo">
+            <p>Keep today’s menu fresh and stock levels accurate.</p>
+            <NavLink className="btn" to="/owner/menu">Manage menu</NavLink>
+          </div>
+        </LiquidSurface>
       </aside>
 
       <div className="owner-main">
@@ -78,7 +81,6 @@ export default function OwnerLayout() {
           </button>
           <div className="who">
             <span className="muted greeting" style={{ fontSize: 14 }}>Hello, <strong>{owner?.name || 'Owner'}</strong></span>
-            <img className="owner-avatar" src="/assets/img/logo.jpg" alt="" />
             <button className="btn btn-secondary btn-sm" onClick={signOut}>Sign out</button>
           </div>
         </div>

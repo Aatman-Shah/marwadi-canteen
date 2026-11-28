@@ -212,7 +212,6 @@ button, input, select, textarea { font: inherit; }
 .icon-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--subtle); cursor: pointer; transition: background .15s ease, color .15s ease; }
 .icon-btn:hover { background: var(--primary-lighter); color: var(--primary-dark); }
 .icon-btn:active svg { transform: rotate(45deg); }
-.owner-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--primary-lighter); }
 .owner-content { padding: 30px 32px 60px; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 22px; }
@@ -387,7 +386,7 @@ td select { min-height: 40px; padding: 6px 10px; border-radius: 10px; font-size:
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .owner-top { flex-wrap: wrap; gap: 10px; }
   .owner-top .search { max-width: none; }
-  .owner-top .who .greeting, .owner-avatar { display: none; }
+  .owner-top .who .greeting { display: none; }
   .owner-content { padding: 18px 14px 50px; }
   .toast-stack { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; }
   .toast { max-width: none; }

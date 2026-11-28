@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ownerApi } from '../../lib/api.js'
 import { money } from '../../lib/format.js'
 import Icon from '../../components/Icon.jsx'
+import LiquidSurface from '../../components/LiquidSurface.jsx'
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null)
@@ -45,11 +46,13 @@ export default function Dashboard() {
       </div>
       <div className="stats">
         {cards.map(([label, value, icon]) => (
-          <div className="stat" key={label}>
-            <div className="label">{label}</div>
-            <div className="value">{value ?? '—'}</div>
-            <div className="icon"><Icon name={icon} size={22} /></div>
-          </div>
+          <LiquidSurface key={label} className="lg-stat" radius={20}>
+            <div className="stat">
+              <div className="label">{label}</div>
+              <div className="value">{value ?? '—'}</div>
+              <div className="icon"><Icon name={icon} size={22} /></div>
+            </div>
+          </LiquidSurface>
         ))}
       </div>
       <div className="card">

@@ -16,6 +16,8 @@ const paths = {
   arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
   refresh: <><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></>,
   history: <><path d="M3 12a9 9 0 1 0 2.64-6.36" /><path d="M3 3v6h6" /><path d="M12 7v5l3 2" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></>,
+  moon: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />,
 }
 
 export default function Icon({ name, size = 20, className = '', strokeWidth = 2 }) {

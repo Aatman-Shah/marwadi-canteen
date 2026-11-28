@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo.jsx'
 import Icon from '../components/Icon.jsx'
+import LiquidSurface from '../components/LiquidSurface.jsx'
 
 export default function Landing() {
   return (
@@ -19,10 +20,12 @@ export default function Landing() {
             ['cart', 'Order in a few taps'],
             ['bell', 'Track every status change'],
           ].map(([icon, text]) => (
-            <div className="card feature-card" key={icon}>
-              <div className="stat icon feature-icon"><Icon name={icon} size={20} /></div>
-              <div className="feature-title">{text}</div>
-            </div>
+            <LiquidSurface key={icon} className="lg-feature" radius={22}>
+              <div className="card feature-card">
+                <div className="stat icon feature-icon"><Icon name={icon} size={20} /></div>
+                <div className="feature-title">{text}</div>
+              </div>
+            </LiquidSurface>
           ))}
         </div>
       </div>
