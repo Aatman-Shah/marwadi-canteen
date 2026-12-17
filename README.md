@@ -51,6 +51,4 @@ The browser talks to the app’s `/api/*` routes. Supabase secrets stay on the s
 
 ## Design notes
 
-- The UI uses a custom liquid-glass treatment built for this project.
-- Food photos come from the original Supabase data, not template stock images.
 - Third-party credits and references are listed in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
