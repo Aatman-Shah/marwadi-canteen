@@ -4,6 +4,10 @@ A campus canteen ordering app for Marwadi University. Students can browse the me
 
 **Live app:** https://marwadi-canteen.vercel.app/
 
+## Demo
+
+![Marwadi Canteen demo](docs/marwadi-canteen-promo.webp)
+
 ![Marwadi Canteen landing page](docs/screenshots/landing.png)
 
 ## Features
